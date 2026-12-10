@@ -195,7 +195,7 @@ export class PdfViewerController {
     this.#resizeObserver.disconnect();
     cancelAnimationFrame(this.#resizeFrame);
     this.#printer.dispose();
-    this.#thumbs.dispose();
+    this.#thumbs.clear();
     await this.#release();
     this.#viewer.setDocument(null);
     this.#linkService.setDocument(null);
@@ -244,11 +244,14 @@ export class PdfViewerController {
   #onKeyDown(event: KeyboardEvent): void {
     if (!(event.ctrlKey || event.metaKey) || event.altKey) return;
     let shortcut: string | null = null;
-    if (event.key === "f") shortcut = "find";
-    else if (event.key === "+" || event.key === "=") shortcut = "zoomIn";
-    else if (event.key === "-") shortcut = "zoomOut";
-    else if (event.key === "0") shortcut = "zoomReset";
-    if (!shortcut) return;
+    let group: string | null = null;
+    if (event.key === "f") [shortcut, group] = ["find", "find"];
+    else if (event.key === "+" || event.key === "=") [shortcut, group] = ["zoomIn", "zoom"];
+    else if (event.key === "-") [shortcut, group] = ["zoomOut", "zoom"];
+    else if (event.key === "0") [shortcut, group] = ["zoomReset", "zoom"];
+    if (!shortcut || !group) return;
+    const enabled = (this.#root.dataset["pdfvShortcuts"] ?? "").split(" ");
+    if (!enabled.includes(group)) return;
     event.preventDefault();
     void this.#notify("OnShortcut", shortcut);
   }

@@ -86,10 +86,6 @@ export class ThumbnailStrip {
     this.#host.replaceChildren();
   }
 
-  dispose(): void {
-    this.clear();
-  }
-
   #aspect(viewport: { width: number; height: number }): number {
     return this.#rotation % 180 === 0 ? viewport.height / viewport.width : viewport.width / viewport.height;
   }

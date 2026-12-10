@@ -316,3 +316,18 @@ test("the viewer is released when the page navigates away", async ({ page }) => 
 
   expect(errors).toEqual([]);
 });
+
+test("browser find stays available when the Find flag is off", async ({ page }) => {
+  const viewer = await openDemo(page);
+  await page.getByTestId("flag-Find").uncheck();
+  await expect(viewer.root).toHaveAttribute("data-pdfv-shortcuts", "zoom");
+
+  const prevented = await viewer.root.locator("[data-pdfv=scroll]").evaluate((element) => {
+    const event = new KeyboardEvent("keydown", { key: "f", ctrlKey: true, bubbles: true, cancelable: true });
+    element.dispatchEvent(event);
+    return event.defaultPrevented;
+  });
+
+  expect(prevented, "Ctrl+F is left to the browser").toBe(false);
+  await expect(viewer.root.locator(".pdfv-findbar")).toHaveCount(0);
+});
