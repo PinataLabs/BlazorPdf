@@ -12,7 +12,7 @@
   </PropertyGroup>
 
   <PropertyGroup Label="Package">
-    <PackageId>BlazorPdf.PdfJs</PackageId>
+    <PackageId>PinataLabs.BlazorPdf</PackageId>
     <Version>0.1.0</Version>
     <Authors>Jason Finch</Authors>
     <Description>A Blazor PDF viewer component that wraps Mozilla pdf.js. It has a toolbar, thumbnails, find, zoom, rotate, print and download.</Description>

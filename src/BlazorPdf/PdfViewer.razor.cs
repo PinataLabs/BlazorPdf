@@ -11,7 +11,7 @@ namespace BlazorPdf;
 /// </summary>
 public partial class PdfViewer : ComponentBase, IAsyncDisposable
 {
-    private const string ModulePath = "./_content/BlazorPdf.PdfJs/blazorpdf.js";
+    private const string ModulePath = "./_content/PinataLabs.BlazorPdf/blazorpdf.js";
 
     private readonly CancellationTokenSource _lifetime = new();
     private ElementReference _root;

@@ -1,6 +1,6 @@
 # Third-party notices
 
-BlazorPdf.PdfJs bundles the following software in its static web assets.
+PinataLabs.BlazorPdf bundles the following software in its static web assets.
 
 ## PDF.js
 

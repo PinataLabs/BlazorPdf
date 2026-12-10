@@ -1,13 +1,13 @@
 # BlazorPdf
 
-A PDF viewer component for Blazor. It wraps [Mozilla pdf.js](https://mozilla.github.io/pdf.js/) and ships as the NuGet package `BlazorPdf.PdfJs`. The root namespace is `BlazorPdf`.
+A PDF viewer component for Blazor. It wraps [Mozilla pdf.js](https://mozilla.github.io/pdf.js/) and ships as the NuGet package `PinataLabs.BlazorPdf`. The root namespace is `BlazorPdf`.
 
 The viewer has a scrollable page area, a toolbar (thumbnails, previous and next page, page number, zoom, rotate, find, print, download, fullscreen), a text layer for selecting and searching text, links, form fields and a light and dark theme. It targets .NET 10 and .NET 11.
 
 ## Install
 
 ```
-dotnet add package BlazorPdf.PdfJs
+dotnet add package PinataLabs.BlazorPdf
 ```
 
 The viewer talks to JavaScript, so it needs an interactive render mode (Blazor Server, WebAssembly or Auto). On a statically rendered page it shows the toolbar but loads nothing.
