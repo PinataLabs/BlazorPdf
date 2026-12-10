@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/samples/">
     <Project Path="samples/BlazorPdf.Demo/BlazorPdf.Demo.csproj" />
+    <Project Path="samples/BlazorPdf.WasmDemo/BlazorPdf.WasmDemo.csproj" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/BlazorPdf/BlazorPdf.csproj" />

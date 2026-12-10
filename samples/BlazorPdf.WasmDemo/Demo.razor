@@ -1,0 +1,85 @@
+<div class="demo">
+    <div class="demo-controls">
+        <label>Document
+            <select data-testid="url" @bind="url">
+                <option value="files/sample.pdf">sample.pdf (12 pages)</option>
+                <option value="files/short.pdf">short.pdf (2 pages)</option>
+            </select>
+        </label>
+        <label>Theme
+            <select data-testid="theme" @bind="theme">
+                @foreach (var value in Enum.GetValues<PdfTheme>())
+                {
+                    <option value="@value">@value</option>
+                }
+            </select>
+        </label>
+        <span class="demo-flags" aria-label="Toolbar flags">
+            @foreach (var item in Flags)
+            {
+                <label>
+                    <input type="checkbox" data-testid="@($"flag-{item}")" checked="@toolbar.HasFlag(item)" @onchange="e => SetFlag(item, (bool)e.Value!)" />
+                    @item
+                </label>
+            }
+        </span>
+    </div>
+
+    <div class="demo-viewer">
+        <PdfViewer Url="@url"
+                   @bind-Page="page"
+                   Zoom="PdfZoom.PageWidth"
+                   Height="100%"
+                   Theme="theme"
+                   Toolbar="toolbar"
+                   DownloadFileName="sample.pdf"
+                   OnLoaded="HandleLoaded"
+                   OnPageChanged="HandlePageChanged"
+                   OnFindResult="HandleFindResult"
+                   OnError="HandleError" />
+    </div>
+
+    <ol class="demo-log" data-testid="event-log" aria-label="Events">
+        @foreach (var entry in log)
+        {
+            <li>@entry</li>
+        }
+    </ol>
+</div>
+
+@code {
+    private static readonly PdfToolbarItems[] Flags =
+    [
+        PdfToolbarItems.Thumbnails,
+        PdfToolbarItems.Navigation,
+        PdfToolbarItems.Zoom,
+        PdfToolbarItems.Rotate,
+        PdfToolbarItems.Find,
+        PdfToolbarItems.Download,
+    ];
+
+    private readonly List<string> log = [];
+    private string url = "files/sample.pdf";
+    private int page = 1;
+    private PdfTheme theme;
+    private PdfToolbarItems toolbar = PdfToolbarItems.All;
+
+    private void SetFlag(PdfToolbarItems item, bool on) => toolbar = on ? toolbar | item : toolbar & ~item;
+
+    private void Add(string message)
+    {
+        log.Insert(0, message);
+        if (log.Count > 30)
+        {
+            log.RemoveAt(log.Count - 1);
+        }
+    }
+
+    private void HandleLoaded(PdfDocumentInfo info) => Add($"OnLoaded: {info.PageCount} pages, {info.FileSizeBytes} bytes");
+
+    private void HandlePageChanged(PdfPageChangedEventArgs e) => Add($"OnPageChanged: {e.PreviousPage} to {e.Page} of {e.PageCount}");
+
+    private void HandleFindResult(PdfFindResult e) => Add($"OnFindResult: \"{e.Query}\" {e.State} {e.Current}/{e.Total}");
+
+    private void HandleError(PdfError e) => Add($"OnError: {e.Kind}: {e.Message}");
+}
