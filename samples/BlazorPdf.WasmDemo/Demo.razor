@@ -1,3 +1,5 @@
+@inject NavigationManager Navigation
+
 <div class="demo">
     <div class="demo-controls">
         <label>Document
@@ -26,7 +28,7 @@
     </div>
 
     <div class="demo-viewer">
-        <PdfViewer Url="@url"
+        <PdfViewer Url="@Navigation.ToAbsoluteUri(url).ToString()"
                    @bind-Page="page"
                    Zoom="PdfZoom.PageWidth"
                    Height="100%"
@@ -58,6 +60,7 @@
         PdfToolbarItems.Download,
     ];
 
+    // A relative Url resolves against the page address, which loses the base path when a host serves this app without a trailing slash.
     private readonly List<string> log = [];
     private string url = "files/sample.pdf";
     private int page = 1;
@@ -79,7 +82,13 @@
 
     private void HandlePageChanged(PdfPageChangedEventArgs e) => Add($"OnPageChanged: {e.PreviousPage} to {e.Page} of {e.PageCount}");
 
-    private void HandleFindResult(PdfFindResult e) => Add($"OnFindResult: \"{e.Query}\" {e.State} {e.Current}/{e.Total}");
+    private void HandleFindResult(PdfFindResult e)
+    {
+        if (e.State != PdfFindState.Pending)
+        {
+            Add($"OnFindResult: \"{e.Query}\" {e.State} {e.Current}/{e.Total}");
+        }
+    }
 
     private void HandleError(PdfError e) => Add($"OnError: {e.Kind}: {e.Message}");
 }

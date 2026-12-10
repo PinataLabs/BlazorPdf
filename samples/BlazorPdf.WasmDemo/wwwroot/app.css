@@ -22,7 +22,8 @@
 }
 
 html,
-body {
+body,
+#app {
     height: 100%;
     margin: 0;
 }
@@ -39,8 +40,8 @@ body {
 }
 
 .demo {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     gap: 0.5rem;
     height: 100%;
     padding: 0.5rem;
@@ -76,12 +77,10 @@ body {
 }
 
 .demo-viewer {
-    flex: 1 1 auto;
     min-height: 0;
 }
 
 .demo-log {
-    flex: 0 0 auto;
     max-height: 5.5rem;
     margin: 0;
     padding: 0.25rem 0.5rem 0.25rem 1.75rem;
