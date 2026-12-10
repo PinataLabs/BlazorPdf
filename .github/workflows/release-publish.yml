@@ -183,6 +183,13 @@ jobs:
           esac
           echo "$VERSION is not on nuget.org yet"
 
+      # A pre-release generates it too but does not attach it anywhere: a pre-release dry run is the
+      # one place to see this step work before a stable tag is pushed.
+      - name: Generate CycloneDX SBOM
+        run: |
+          dotnet tool restore
+          bash eng/generate-sbom.sh ./packages
+
       - name: Summary
         env:
           VERSION: ${{ steps.version.outputs.version }}
@@ -300,3 +307,4 @@ jobs:
           files: |
             ./packages/*.nupkg
             ./packages/*.snupkg
+            ./packages/*.cdx.json
