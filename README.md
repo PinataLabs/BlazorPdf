@@ -48,7 +48,8 @@ The JavaScript module loads `pdf_viewer.css` from the package by itself on first
 
     private Task Jump() => viewer.GoToPageAsync(5);
 
-    private void HandlePageChanged(PdfPageChangedEventArgs e) => Console.WriteLine($"{e.PreviousPage} to {e.Page}");
+    private void HandlePageChanged(PdfPageChangedEventArgs e) =>
+                            Console.WriteLine($"{e.PreviousPage} to {e.Page}");
 }
 ```
 
