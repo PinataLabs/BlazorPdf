@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.jpg" alt="A rainbow piñata wizard conjuring the Blazor logo over a book titled Blazor PDF Viewer" width="400">
+  <img src="assets/BlazorPDF-logo.jpg" alt="A rainbow piñata wizard conjuring the Blazor logo over a book titled Blazor PDF Viewer" width="400">
 </p>
 
 # BlazorPdf
