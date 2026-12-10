@@ -354,7 +354,15 @@ test("find scrolls the viewer to each match without scrolling the host page", as
   }
 
   await expect(viewer.pageInput).toHaveValue("5");
-  await expect.poll(() => scroll.evaluate((el) => el.scrollTop), "the viewer scrolled to the match").toBeGreaterThan(0);
+  const selectedInView = () =>
+    scroll.evaluate((el) => {
+      const match = el.querySelector(".highlight.selected");
+      if (!match) return false;
+      const view = el.getBoundingClientRect();
+      const box = match.getBoundingClientRect();
+      return box.top >= view.top - 1 && box.bottom <= view.bottom + 1 && box.left >= view.left - 1 && box.right <= view.right + 1;
+    });
+  await expect.poll(selectedInView, "the selected match is inside the viewer's visible area").toBe(true);
   expect(await page.evaluate(() => window.scrollY), "the host page did not scroll").toBe(0);
 });
 

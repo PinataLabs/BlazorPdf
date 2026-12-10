@@ -1,4 +1,5 @@
 import type { PDFDocumentProxy, RenderTask } from "pdfjs-dist";
+import { scrollWithin } from "./scroll";
 
 const THUMB_WIDTH = 120;
 
@@ -70,7 +71,7 @@ export class ThumbnailStrip {
       thumb.element.classList.toggle("pdfv-thumb--current", isCurrent);
       if (isCurrent) {
         thumb.element.setAttribute("aria-current", "page");
-        thumb.element.scrollIntoView({ block: "nearest" });
+        scrollWithin(this.#host, thumb.element, { block: "nearest" });
       } else {
         thumb.element.removeAttribute("aria-current");
       }

@@ -1,9 +1,10 @@
 import type { PDFDocumentLoadingTask, PDFDocumentProxy } from "pdfjs-dist";
 import { assetUrls, pdfjsLib } from "./globals";
-import { EventBus, PDFFindController, PDFLinkService, PDFViewer } from "pdfjs-dist/web/pdf_viewer.mjs";
+import { EventBus, PDFLinkService, PDFViewer } from "pdfjs-dist/web/pdf_viewer.mjs";
 import { isNamedZoom, parseEnum, parsePage, parseRotation, parseSource, parseZoom } from "./convert";
 import { defaultFileName, downloadDocument } from "./download";
 import { Printer } from "./print";
+import { ContainedFindController } from "./scroll";
 import { ThumbnailStrip } from "./thumbnails";
 import { ErrorKind, type DocumentInfo, type DotNetCallbacks, type LoadSource, type ViewerOptions } from "./types";
 
@@ -22,7 +23,7 @@ export class PdfViewerController {
   readonly #dotnet: DotNetCallbacks;
   readonly #eventBus = new EventBus();
   readonly #linkService: PDFLinkService;
-  readonly #findController: PDFFindController;
+  readonly #findController: ContainedFindController;
   readonly #viewer: PDFViewer;
   readonly #thumbs: ThumbnailStrip;
   readonly #printer = new Printer();
@@ -61,7 +62,7 @@ export class PdfViewerController {
     this.#spreadMode = parseEnum(options.spreadMode, 2, "spread mode");
 
     this.#linkService = new PDFLinkService({ eventBus: this.#eventBus });
-    this.#findController = new PDFFindController({ linkService: this.#linkService, eventBus: this.#eventBus });
+    this.#findController = new ContainedFindController({ linkService: this.#linkService, eventBus: this.#eventBus }, container);
     this.#viewer = new PDFViewer({
       container,
       viewer,
