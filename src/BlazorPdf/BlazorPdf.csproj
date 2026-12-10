@@ -32,6 +32,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="BlazorPdf.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Remove="Client/**" />
     <None Remove="Client/**" />
     <ClientInput Include="Client/src/**/*.ts;Client/package.json;Client/pnpm-lock.yaml;Client/tsconfig.json;Client/build.mjs" />

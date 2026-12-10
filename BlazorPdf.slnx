@@ -5,4 +5,7 @@
   <Folder Name="/src/">
     <Project Path="src/BlazorPdf/BlazorPdf.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/BlazorPdf.Tests/BlazorPdf.Tests.csproj" />
+  </Folder>
 </Solution>

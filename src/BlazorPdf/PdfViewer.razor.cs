@@ -235,45 +235,45 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
     }
 
     /// <summary>Goes to a page. A page above the page count goes to the last page.</summary>
-    public ValueTask GoToPageAsync(int page)
+    public Task GoToPageAsync(int page)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(page, 1);
         return CallAsync("setPage", _state.PageCount > 0 ? Math.Min(page, _state.PageCount) : page);
     }
 
     /// <summary>Goes to the next page. It does nothing on the last page.</summary>
-    public ValueTask NextPageAsync() => _state.Page < _state.PageCount ? GoToPageAsync(_state.Page + 1) : ValueTask.CompletedTask;
+    public Task NextPageAsync() => _state.Page < _state.PageCount ? GoToPageAsync(_state.Page + 1) : Task.CompletedTask;
 
     /// <summary>Goes to the previous page. It does nothing on the first page.</summary>
-    public ValueTask PreviousPageAsync() => _state.Page > 1 ? GoToPageAsync(_state.Page - 1) : ValueTask.CompletedTask;
+    public Task PreviousPageAsync() => _state.Page > 1 ? GoToPageAsync(_state.Page - 1) : Task.CompletedTask;
 
     /// <summary>Goes to the first page.</summary>
-    public ValueTask FirstPageAsync() => GoToPageAsync(1);
+    public Task FirstPageAsync() => GoToPageAsync(1);
 
     /// <summary>Goes to the last page.</summary>
-    public ValueTask LastPageAsync() => _state.PageCount > 0 ? GoToPageAsync(_state.PageCount) : ValueTask.CompletedTask;
+    public Task LastPageAsync() => _state.PageCount > 0 ? GoToPageAsync(_state.PageCount) : Task.CompletedTask;
 
     /// <summary>Zooms to the next larger step of 25, 50, 75, 100, 125, 150, 200, 300 and 400 percent.</summary>
-    public ValueTask ZoomInAsync() => SetZoomAsync(PdfZoom.StepIn(_state.Scale));
+    public Task ZoomInAsync() => SetZoomAsync(PdfZoom.StepIn(_state.Scale));
 
     /// <summary>Zooms to the next smaller step.</summary>
-    public ValueTask ZoomOutAsync() => SetZoomAsync(PdfZoom.StepOut(_state.Scale));
+    public Task ZoomOutAsync() => SetZoomAsync(PdfZoom.StepOut(_state.Scale));
 
     /// <summary>Sets the zoom level.</summary>
-    public ValueTask SetZoomAsync(PdfZoom zoom)
+    public Task SetZoomAsync(PdfZoom zoom)
     {
         _state = _state with { Zoom = zoom };
         return CallAsync("setZoom", zoom.Value);
     }
 
     /// <summary>Rotates every page 90 degrees clockwise.</summary>
-    public ValueTask RotateClockwiseAsync() => SetRotationAsync(Rotate(_state.Rotation, 90));
+    public Task RotateClockwiseAsync() => SetRotationAsync(Rotate(_state.Rotation, 90));
 
     /// <summary>Rotates every page 90 degrees counter-clockwise.</summary>
-    public ValueTask RotateCounterClockwiseAsync() => SetRotationAsync(Rotate(_state.Rotation, 270));
+    public Task RotateCounterClockwiseAsync() => SetRotationAsync(Rotate(_state.Rotation, 270));
 
     /// <summary>Finds text and opens the find bar. An empty query clears the find.</summary>
-    public async ValueTask FindAsync(string query, PdfFindOptions? options = null)
+    public async Task FindAsync(string query, PdfFindOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(query);
         _state = _state with { FindOpen = true, FindQuery = query, FindOptions = options ?? _state.FindOptions };
@@ -283,26 +283,26 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
     }
 
     /// <summary>Goes to the next match.</summary>
-    public ValueTask FindNextAsync() => SendFindAsync(again: true, previous: false);
+    public Task FindNextAsync() => SendFindAsync(again: true, previous: false);
 
     /// <summary>Goes to the previous match.</summary>
-    public ValueTask FindPreviousAsync() => SendFindAsync(again: true, previous: true);
+    public Task FindPreviousAsync() => SendFindAsync(again: true, previous: true);
 
     /// <summary>Removes the highlights and the result of the find.</summary>
-    public async ValueTask ClearFindAsync()
+    public async Task ClearFindAsync()
     {
         _state = _state with { FindResult = null };
         await CallAsync("clearFind");
     }
 
     /// <summary>Opens the print dialog for the whole document.</summary>
-    public ValueTask PrintAsync() => CallAsync("print");
+    public Task PrintAsync() => CallAsync("print");
 
     /// <summary>Saves the document through the browser.</summary>
-    public ValueTask DownloadAsync() => CallAsync("download", DownloadFileName);
+    public Task DownloadAsync() => CallAsync("download", DownloadFileName);
 
     /// <summary>Shows or hides the thumbnail sidebar.</summary>
-    public async ValueTask ToggleThumbnailsAsync()
+    public async Task ToggleThumbnailsAsync()
     {
         var open = !_state.ThumbnailsOpen;
         _state = _state with { ThumbnailsOpen = open };
@@ -311,7 +311,7 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
     }
 
     /// <summary>Enters or leaves browser fullscreen for the viewer.</summary>
-    public ValueTask ToggleFullscreenAsync() => CallAsync("toggleFullscreen");
+    public Task ToggleFullscreenAsync() => CallAsync("toggleFullscreen");
 
     /// <summary>Shows a document from memory. The next change of <see cref="Url"/> or <see cref="Data"/> replaces it.</summary>
     public Task LoadAsync(byte[] data)
@@ -347,6 +347,7 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
         }
 
         _disposed = true;
+        // The source stays undisposed: an initialisation that is still awaiting reads its token after this point.
         await _lifetime.CancelAsync();
         try
         {
@@ -367,7 +368,6 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
         }
 
         _callbacks?.Dispose();
-        _lifetime.Dispose();
     }
 
     internal async Task HandleDocumentLoadedAsync(PdfDocumentInfo info)
@@ -620,13 +620,13 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
         await CallAsync("load", source, Password);
     }
 
-    private async ValueTask SetRotationAsync(PdfRotation rotation)
+    private async Task SetRotationAsync(PdfRotation rotation)
     {
         _state = _state with { Rotation = rotation };
         await CallAsync("setRotation", (int)rotation);
     }
 
-    private async ValueTask SendFindAsync(bool again, bool previous)
+    private async Task SendFindAsync(bool again, bool previous)
     {
         if (_state.FindQuery.Length == 0)
         {
@@ -645,15 +645,10 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
         await CallAsync("find", _state.FindQuery, wire, again, previous);
     }
 
-    private async ValueTask CallAsync(string method, params object?[] args)
+    private async Task CallAsync(string method, params object?[] args)
     {
-        if (_controller is null)
+        if (_controller is null || _disposed)
         {
-            if (_disposed)
-            {
-                return;
-            }
-
             return;
         }
 
