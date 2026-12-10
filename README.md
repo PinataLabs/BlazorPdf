@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.jpg" alt="A rainbow piñata wizard conjuring the Blazor logo over a book titled Blazor PDF Viewer" width="400">
+</p>
+
 # BlazorPdf
 
 A PDF viewer component for Blazor. It wraps [Mozilla pdf.js](https://mozilla.github.io/pdf.js/) and ships as the NuGet package `PinataLabs.BlazorPdf`. The root namespace is `BlazorPdf`.
