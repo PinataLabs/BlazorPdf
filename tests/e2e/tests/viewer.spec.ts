@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { openDemo, sampleBytes, viewerOf } from "./helpers";
 
 test("shows the page count after the document loads", async ({ page }) => {
@@ -330,4 +330,46 @@ test("browser find stays available when the Find flag is off", async ({ page }) 
 
   expect(prevented, "Ctrl+F is left to the browser").toBe(false);
   await expect(viewer.root.locator(".pdfv-findbar")).toHaveCount(0);
+});
+
+async function makeHostPageScrollable(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    document.body.insertAdjacentHTML("beforeend", '<div data-testid="host-spacer" style="height: 3000px"></div>');
+    window.scrollTo(0, 0);
+  });
+}
+
+test("find scrolls the viewer to each match without scrolling the host page", async ({ page }) => {
+  const viewer = await openDemo(page);
+  await makeHostPageScrollable(page);
+  const scroll = viewer.root.locator('[data-pdfv="scroll"]');
+
+  await viewer.button("Find in document").click();
+  const input = viewer.root.locator(".pdfv-find-input");
+  await input.fill("pdfjs");
+  await expect(viewer.root.locator(".pdfv-find-status")).toHaveText("1 of 12 matches");
+  for (let match = 2; match <= 5; match++) {
+    await input.press("Enter");
+    await expect(viewer.root.locator(".pdfv-find-status")).toHaveText(`${match} of 12 matches`);
+  }
+
+  await expect(viewer.pageInput).toHaveValue("5");
+  await expect.poll(() => scroll.evaluate((el) => el.scrollTop), "the viewer scrolled to the match").toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY), "the host page did not scroll").toBe(0);
+});
+
+test("the current thumbnail stays in view without scrolling the host page", async ({ page }) => {
+  const viewer = await openDemo(page);
+  await viewer.button("Show or hide thumbnails").click();
+  await expect(viewer.root.locator(".pdfv-thumb")).toHaveCount(12);
+  await makeHostPageScrollable(page);
+  await page.setViewportSize({ width: 1280, height: 500 });
+
+  await viewer.pageInput.fill("12");
+  await viewer.pageInput.press("Enter");
+
+  const sidebar = viewer.root.locator('[data-pdfv="sidebar"]');
+  await expect(viewer.root.locator(".pdfv-thumb").last()).toHaveClass(/pdfv-thumb--current/);
+  await expect.poll(() => sidebar.evaluate((el) => el.scrollTop), "the strip scrolled to the last thumbnail").toBeGreaterThan(0);
+  expect(await page.evaluate(() => window.scrollY), "the host page did not scroll").toBe(0);
 });
