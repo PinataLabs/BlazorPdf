@@ -260,11 +260,7 @@ public partial class PdfViewer : ComponentBase, IAsyncDisposable
     public Task ZoomOutAsync() => SetZoomAsync(PdfZoom.StepOut(_state.Scale));
 
     /// <summary>Sets the zoom level.</summary>
-    public Task SetZoomAsync(PdfZoom zoom)
-    {
-        _state = _state with { Zoom = zoom };
-        return CallAsync("setZoom", zoom.Value);
-    }
+    public Task SetZoomAsync(PdfZoom zoom) => CallAsync("setZoom", zoom.Value);
 
     /// <summary>Rotates every page 90 degrees clockwise.</summary>
     public Task RotateClockwiseAsync() => SetRotationAsync(Rotate(_state.Rotation, 90));

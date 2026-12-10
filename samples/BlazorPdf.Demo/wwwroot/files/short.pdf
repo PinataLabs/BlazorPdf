@@ -43,9 +43,9 @@ BT /F1 11 Tf 48 364 Td (A viewer should feel quick, even with long documents.) T
 BT /F1 11 Tf 48 348 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
 BT /F1 11 Tf 48 332 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 1 of 2) Tj ET
 endstream
@@ -82,9 +82,9 @@ BT /F1 11 Tf 48 364 Td (Resize the container and a fit-to-width zoom follows it.
 BT /F1 11 Tf 48 348 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
 BT /F1 11 Tf 48 332 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 2 of 2) Tj ET
 endstream

@@ -206,14 +206,14 @@ export class PdfViewerController {
     bus.on("pagesinit", () => {
       const doc = this.#doc;
       if (!doc || this.#viewer.pdfDocument !== doc) return;
+      const info = this.#pendingInfo;
+      this.#pendingInfo = null;
+      if (info) void this.#notify("OnDocumentLoaded", info);
       this.#viewer.scrollMode = this.#scrollMode;
       this.#viewer.spreadMode = this.#spreadMode;
       this.#viewer.currentScaleValue = this.#zoom;
       this.#viewer.pagesRotation = this.#rotation;
       this.#viewer.currentPageNumber = Math.min(this.#page, this.#viewer.pagesCount);
-      const info = this.#pendingInfo;
-      this.#pendingInfo = null;
-      if (info) void this.#notify("OnDocumentLoaded", info);
     });
     bus.on("pagechanging", ({ pageNumber, previous }: { pageNumber: number; previous: number }) => {
       this.#page = pageNumber;

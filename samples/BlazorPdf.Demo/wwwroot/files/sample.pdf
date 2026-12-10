@@ -43,9 +43,9 @@ BT /F1 11 Tf 48 364 Td (A viewer should feel quick, even with long documents.) T
 BT /F1 11 Tf 48 348 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
 BT /F1 11 Tf 48 332 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 1 of 12) Tj ET
 endstream
@@ -82,9 +82,9 @@ BT /F1 11 Tf 48 364 Td (Resize the container and a fit-to-width zoom follows it.
 BT /F1 11 Tf 48 348 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
 BT /F1 11 Tf 48 332 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 2 of 12) Tj ET
 endstream
@@ -121,9 +121,9 @@ BT /F1 11 Tf 48 364 Td (Dark chrome leaves the page itself white, as paper would
 BT /F1 11 Tf 48 348 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
 BT /F1 11 Tf 48 332 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 3 of 12) Tj ET
 endstream
@@ -160,9 +160,9 @@ BT /F1 11 Tf 48 364 Td (BlazorPdf renders this document with pdf.js inside a Bla
 BT /F1 11 Tf 48 348 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
 BT /F1 11 Tf 48 332 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 4 of 12) Tj ET
 endstream
@@ -199,9 +199,9 @@ BT /F1 11 Tf 48 364 Td (The text layer lets you select, copy and search every wo
 BT /F1 11 Tf 48 348 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
 BT /F1 11 Tf 48 332 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 5 of 12) Tj ET
 endstream
@@ -238,9 +238,9 @@ BT /F1 11 Tf 48 364 Td (Zoom, rotate, print and download work on the whole docum
 BT /F1 11 Tf 48 348 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
 BT /F1 11 Tf 48 332 Td (Find highlights each match and moves between them with Enter.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 6 of 12) Tj ET
 endstream
@@ -277,9 +277,9 @@ BT /F1 11 Tf 48 117 Td (Thumbnails render lazily while you scroll the sidebar.) 
 BT /F1 11 Tf 48 101 Td (Find highlights each match and moves between them with Enter.) Tj ET
 BT /F1 11 Tf 48 85 Td (A viewer should feel quick, even with long documents.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 63 746 60 re S
+48 11 746 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 87 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 27 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 391 30 Td (Page 7 of 12) Tj ET
 endstream
@@ -316,9 +316,9 @@ BT /F1 11 Tf 48 364 Td (Find highlights each match and moves between them with E
 BT /F1 11 Tf 48 348 Td (A viewer should feel quick, even with long documents.) Tj ET
 BT /F1 11 Tf 48 332 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 8 of 12) Tj ET
 endstream
@@ -355,9 +355,9 @@ BT /F1 11 Tf 48 364 Td (A viewer should feel quick, even with long documents.) T
 BT /F1 11 Tf 48 348 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
 BT /F1 11 Tf 48 332 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 9 of 12) Tj ET
 endstream
@@ -394,9 +394,9 @@ BT /F1 11 Tf 48 364 Td (Resize the container and a fit-to-width zoom follows it.
 BT /F1 11 Tf 48 348 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
 BT /F1 11 Tf 48 332 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 10 of 12) Tj ET
 endstream
@@ -433,9 +433,9 @@ BT /F1 11 Tf 48 364 Td (Dark chrome leaves the page itself white, as paper would
 BT /F1 11 Tf 48 348 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
 BT /F1 11 Tf 48 332 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 11 of 12) Tj ET
 endstream
@@ -472,9 +472,9 @@ BT /F1 11 Tf 48 364 Td (BlazorPdf renders this document with pdf.js inside a Bla
 BT /F1 11 Tf 48 348 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
 BT /F1 11 Tf 48 332 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
 0.8 0.82 0.88 RG 1 w
-48 310 499 60 re S
+48 258 499 44 re S
 0.1 0.12 0.18 rg
-BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+BT /F1 12 Tf 60 274 Td (Keyword for the find test: pdfjs) Tj ET
 0.4 0.44 0.52 rg
 BT /F1 10 Tf 267.5 30 Td (Page 12 of 12) Tj ET
 endstream

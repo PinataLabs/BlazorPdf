@@ -35,8 +35,8 @@ function pageContent(number, total, width, height) {
     }
     y -= 14;
   }
-  ops.push("0.8 0.82 0.88 RG 1 w", `48 ${y + 8} ${width - 96} 60 re S`);
-  ops.push("0.1 0.12 0.18 rg", `BT /F1 12 Tf 60 ${y + 32} Td (${esc("Keyword for the find test: pdfjs")}) Tj ET`);
+  ops.push("0.8 0.82 0.88 RG 1 w", `48 ${y - 44} ${width - 96} 44 re S`);
+  ops.push("0.1 0.12 0.18 rg", `BT /F1 12 Tf 60 ${y - 28} Td (${esc("Keyword for the find test: pdfjs")}) Tj ET`);
   ops.push("0.4 0.44 0.52 rg", `BT /F1 10 Tf ${width / 2 - 30} 30 Td (${esc(`Page ${number} of ${total}`)}) Tj ET`);
   return ops.join("\n");
 }
