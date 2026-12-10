@@ -12,7 +12,7 @@ const baseHref = '/BlazorPdf/demo/';
 
 const publishDir = mkdtempSync(join(tmpdir(), 'blazorpdf-demo-'));
 try {
-  const result = spawnSync('dotnet', ['publish', project, '-c', 'Release', '-o', publishDir], {
+  const result = spawnSync('dotnet', ['publish', project, '-c', 'Release', '-o', publishDir], { // NOSONAR: a local build script runs the developer's own dotnet from PATH.
     stdio: 'inherit',
   });
   if (result.status !== 0) {
