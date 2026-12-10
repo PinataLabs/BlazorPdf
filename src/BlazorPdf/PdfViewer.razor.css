@@ -1,0 +1,376 @@
+.pdfv {
+    --pdfv-bg: #f4f5f8;
+    --pdfv-toolbar-bg: #ffffff;
+    --pdfv-toolbar-fg: #1d2330;
+    --pdfv-muted: #667085;
+    --pdfv-border: #d8dce5;
+    --pdfv-hover: #eceff5;
+    --pdfv-pressed: #dde6fb;
+    --pdfv-accent: #2457d6;
+    --pdfv-accent-fg: #ffffff;
+    --pdfv-stage-bg: #e4e7ee;
+    --pdfv-input-bg: #ffffff;
+    --pdfv-overlay-bg: rgba(244, 245, 248, 0.94);
+    --pdfv-error: #b42318;
+    --pdfv-radius: 8px;
+    --pdfv-control-size: 2rem;
+    --pdfv-sidebar-width: 10.5rem;
+    --pdfv-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    border: 1px solid var(--pdfv-border);
+    border-radius: var(--pdfv-radius);
+    background: var(--pdfv-bg);
+    color: var(--pdfv-toolbar-fg);
+    font: 0.875rem/1.4 var(--pdfv-font);
+}
+
+.pdfv[data-theme="dark"] {
+    --pdfv-bg: #1a1d23;
+    --pdfv-toolbar-bg: #252932;
+    --pdfv-toolbar-fg: #e7e9ef;
+    --pdfv-muted: #9aa3b5;
+    --pdfv-border: #3a404d;
+    --pdfv-hover: #333948;
+    --pdfv-pressed: #2c3f6b;
+    --pdfv-accent: #7aa5ff;
+    --pdfv-accent-fg: #0f1729;
+    --pdfv-stage-bg: #12141a;
+    --pdfv-input-bg: #1a1d23;
+    --pdfv-overlay-bg: rgba(18, 20, 26, 0.94);
+    --pdfv-error: #ff8a80;
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    .pdfv[data-theme="auto"] {
+        --pdfv-bg: #1a1d23;
+        --pdfv-toolbar-bg: #252932;
+        --pdfv-toolbar-fg: #e7e9ef;
+        --pdfv-muted: #9aa3b5;
+        --pdfv-border: #3a404d;
+        --pdfv-hover: #333948;
+        --pdfv-pressed: #2c3f6b;
+        --pdfv-accent: #7aa5ff;
+        --pdfv-accent-fg: #0f1729;
+        --pdfv-stage-bg: #12141a;
+        --pdfv-input-bg: #1a1d23;
+        --pdfv-overlay-bg: rgba(18, 20, 26, 0.94);
+        --pdfv-error: #ff8a80;
+        color-scheme: dark;
+    }
+}
+
+.pdfv-toolbar,
+.pdfv-findbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    padding: 0.375rem 0.5rem;
+    background: var(--pdfv-toolbar-bg);
+    border-bottom: 1px solid var(--pdfv-border);
+}
+
+.pdfv-group {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+}
+
+.pdfv-group + .pdfv-group {
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--pdfv-border);
+}
+
+.pdfv-group--end {
+    margin-left: auto;
+}
+
+.pdfv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--pdfv-control-size);
+    height: var(--pdfv-control-size);
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.pdfv-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pdfv-btn:hover:not(:disabled) {
+    background: var(--pdfv-hover);
+}
+
+.pdfv-btn[aria-pressed="true"] {
+    background: var(--pdfv-pressed);
+    color: var(--pdfv-accent);
+}
+
+.pdfv-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.pdfv-btn:focus-visible,
+.pdfv-page-input:focus-visible,
+.pdfv-zoom-select:focus-visible,
+.pdfv-find-input:focus-visible,
+.pdfv-chip:has(input:focus-visible),
+.pdfv-scroll:focus-visible {
+    outline: 2px solid var(--pdfv-accent);
+    outline-offset: -2px;
+}
+
+.pdfv-page-input,
+.pdfv-zoom-select,
+.pdfv-find-input {
+    height: var(--pdfv-control-size);
+    box-sizing: border-box;
+    border: 1px solid var(--pdfv-border);
+    border-radius: 6px;
+    background: var(--pdfv-input-bg);
+    color: inherit;
+    font: inherit;
+}
+
+.pdfv-page-input {
+    width: 3.25rem;
+    padding: 0 0.25rem;
+    text-align: center;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.pdfv-page-input::-webkit-inner-spin-button,
+.pdfv-page-input::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+}
+
+.pdfv-page-total {
+    min-width: 2.25rem;
+    padding: 0 0.375rem;
+    color: var(--pdfv-muted);
+    white-space: nowrap;
+}
+
+.pdfv-zoom-percent {
+    min-width: 3rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.pdfv-zoom-select {
+    margin-left: 0.25rem;
+    padding: 0 0.5rem;
+}
+
+.pdfv-find-input {
+    flex: 1 1 14rem;
+    min-width: 8rem;
+    padding: 0 0.625rem;
+}
+
+.pdfv-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+    color: var(--pdfv-muted);
+    font-size: 0.8125rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.pdfv-chip:hover {
+    background: var(--pdfv-hover);
+}
+
+.pdfv-chip input {
+    accent-color: var(--pdfv-accent);
+}
+
+.pdfv-find-status {
+    min-width: 7rem;
+    color: var(--pdfv-muted);
+    font-size: 0.8125rem;
+}
+
+.pdfv-find-status[data-state="NotFound"] {
+    color: var(--pdfv-error);
+}
+
+.pdfv-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.pdfv-sidebar {
+    display: none;
+    flex: 0 0 var(--pdfv-sidebar-width);
+    box-sizing: border-box;
+    padding: 0.5rem 0;
+    overflow-y: auto;
+    background: var(--pdfv-toolbar-bg);
+    border-right: 1px solid var(--pdfv-border);
+}
+
+.pdfv-sidebar--open {
+    display: block;
+}
+
+.pdfv-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    background: var(--pdfv-stage-bg);
+}
+
+.pdfv-scroll {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    outline: none;
+}
+
+.pdfv-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: var(--pdfv-overlay-bg);
+    color: var(--pdfv-muted);
+    text-align: center;
+}
+
+.pdfv-overlay svg {
+    width: 2.5rem;
+    height: 2.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pdfv-overlay--error {
+    color: var(--pdfv-error);
+}
+
+.pdfv-spinner {
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--pdfv-border);
+    border-top-color: var(--pdfv-accent);
+    border-radius: 50%;
+    animation: pdfv-spin 0.8s linear infinite;
+}
+
+.pdfv-progress {
+    width: 12rem;
+    height: 4px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--pdfv-border);
+}
+
+.pdfv-progress > div {
+    height: 100%;
+    background: var(--pdfv-accent);
+}
+
+@keyframes pdfv-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pdfv-spinner {
+        animation-duration: 3s;
+    }
+}
+
+.pdfv ::deep .pdfv-thumb {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.5rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--pdfv-muted);
+    font: inherit;
+    font-size: 0.75rem;
+    cursor: pointer;
+}
+
+.pdfv ::deep .pdfv-thumb:hover {
+    background: var(--pdfv-hover);
+}
+
+.pdfv ::deep .pdfv-thumb:focus-visible {
+    outline: 2px solid var(--pdfv-accent);
+    outline-offset: -2px;
+}
+
+.pdfv ::deep .pdfv-thumb-canvas {
+    width: 7.5rem;
+    height: auto;
+    aspect-ratio: calc(1 / var(--pdfv-thumb-aspect, 1.414));
+    background: #ffffff;
+    border: 2px solid transparent;
+    border-radius: 2px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.pdfv ::deep .pdfv-thumb--current {
+    color: var(--pdfv-accent);
+    font-weight: 600;
+}
+
+.pdfv ::deep .pdfv-thumb--current .pdfv-thumb-canvas {
+    border-color: var(--pdfv-accent);
+}
+
+.pdfv ::deep .pdfViewer {
+    --page-border: 0;
+    --pdfViewer-padding-bottom: 0.75rem;
+    padding-top: 0.75rem;
+}
+
+.pdfv ::deep .pdfViewer .page {
+    margin: 0 auto 0.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.pdfv ::deep .pdfViewer.scrollHorizontal .page,
+.pdfv ::deep .pdfViewer.scrollWrapped .page {
+    margin: 0.375rem;
+}

@@ -32,6 +32,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Content Remove="Client/**" />
+    <None Remove="Client/**" />
     <ClientInput Include="Client/src/**/*.ts;Client/package.json;Client/pnpm-lock.yaml;Client/tsconfig.json;Client/build.mjs" />
   </ItemGroup>
 
@@ -48,7 +50,7 @@
   <Target Name="CheckClientBuilt"
           BeforeTargets="BeforeBuild"
           Condition="'$(TargetFramework)' != '' And !Exists('$(MSBuildProjectDirectory)/wwwroot/blazorpdf.js')">
-    <Error Text="wwwroot/blazorpdf.js is missing. Build without -f so the client builds first, or run 'pnpm install' and 'pnpm run build' in src/BlazorPdf/Client." />
+    <Error Text="wwwroot/blazorpdf.js is missing. Build without -f so the client builds first, import eng/EnsureClient.targets from the referencing project, or run 'pnpm install' and 'pnpm run build' in src/BlazorPdf/Client." />
   </Target>
 
 </Project>

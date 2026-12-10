@@ -1,0 +1,173 @@
+@page "/"
+@inject IWebHostEnvironment Env
+
+<PageTitle>BlazorPdf demo</PageTitle>
+
+<div class="demo-grid">
+    <aside class="demo-panel" aria-label="Viewer settings">
+        <section>
+            <h2>Document</h2>
+            <label>Url
+                <select data-testid="url" @bind="url">
+                    <option value="files/sample.pdf">sample.pdf (12 pages)</option>
+                    <option value="files/short.pdf">short.pdf (2 pages)</option>
+                    <option value="files/broken.pdf">broken.pdf (not a PDF)</option>
+                </select>
+            </label>
+            <button type="button" data-testid="load-bytes" @onclick="LoadBytesAsync">Load short.pdf from bytes</button>
+            <button type="button" data-testid="reload" @onclick="() => viewer.ReloadAsync()">Reload</button>
+        </section>
+
+        <section>
+            <h2>View</h2>
+            <label>Page
+                <input type="number" min="1" data-testid="page-bound" @bind="page" @bind:event="onchange" />
+            </label>
+            <label>Zoom
+                <select data-testid="zoom-bound" @onchange="e => zoom = PdfZoom.TryParse((string?)e.Value, out var z) ? z : zoom">
+                    <option value="auto" selected="@(zoom == PdfZoom.Auto)">Auto</option>
+                    <option value="page-width" selected="@(zoom == PdfZoom.PageWidth)">Page width</option>
+                    <option value="page-fit" selected="@(zoom == PdfZoom.PageFit)">Page fit</option>
+                    <option value="page-actual" selected="@(zoom == PdfZoom.ActualSize)">Actual size</option>
+                    @if (!zoom.IsNamed)
+                    {
+                        <option value="@zoom.Value" selected>@zoom.Value x</option>
+                    }
+                </select>
+            </label>
+            <label>Scroll mode
+                <select data-testid="scroll-mode" @bind="scrollMode">
+                    @foreach (var mode in Enum.GetValues<PdfScrollMode>())
+                    {
+                        <option value="@mode">@mode</option>
+                    }
+                </select>
+            </label>
+            <label>Spread mode
+                <select data-testid="spread-mode" @bind="spreadMode">
+                    @foreach (var mode in Enum.GetValues<PdfSpreadMode>())
+                    {
+                        <option value="@mode">@mode</option>
+                    }
+                </select>
+            </label>
+            <label>Theme
+                <select data-testid="theme" @bind="theme">
+                    @foreach (var value in Enum.GetValues<PdfTheme>())
+                    {
+                        <option value="@value">@value</option>
+                    }
+                </select>
+            </label>
+            <label>Height
+                <input type="text" data-testid="height" @bind="height" @bind:event="onchange" />
+            </label>
+            <label class="inline"><input type="checkbox" data-testid="thumbs-bound" @bind="showThumbnails" /> Show thumbnails</label>
+        </section>
+
+        <section>
+            <h2>Toolbar</h2>
+            <div class="flag-grid">
+                @foreach (var item in Enum.GetValues<PdfToolbarItems>().Where(IsSingleFlag))
+                {
+                    <label class="inline">
+                        <input type="checkbox" data-testid="@($"flag-{item}")" checked="@toolbar.HasFlag(item)" @onchange="e => SetFlag(item, (bool)e.Value!)" />
+                        @item
+                    </label>
+                }
+            </div>
+        </section>
+
+        <section>
+            <h2>Methods</h2>
+            <div class="button-row">
+                <button type="button" data-testid="go-to-5" @onclick="() => viewer.GoToPageAsync(5)">Go to page 5</button>
+                <button type="button" data-testid="find-pdfjs" @onclick="FindPdfjs">Find pdfjs</button>
+                <button type="button" data-testid="zoom-200" @onclick="() => viewer.SetZoomAsync(PdfZoom.Percent(200))">Zoom 200%</button>
+            </div>
+        </section>
+    </aside>
+
+    <div class="demo-content">
+        <PdfViewer @ref="viewer"
+                   Url="@url"
+                   @bind-Page="page"
+                   @bind-Zoom="zoom"
+                   @bind-Rotation="rotation"
+                   @bind-ShowThumbnails="showThumbnails"
+                   ScrollMode="scrollMode"
+                   SpreadMode="spreadMode"
+                   Theme="theme"
+                   Toolbar="toolbar"
+                   Height="@height"
+                   DownloadFileName="demo.pdf"
+                   OnLoaded="HandleLoaded"
+                   OnPageChanged="HandlePageChanged"
+                   OnZoomChanged="HandleZoomChanged"
+                   OnFindResult="HandleFindResult"
+                   OnError="HandleError" />
+
+        <dl class="demo-readout" aria-label="Viewer state">
+            <div><dt>Page</dt><dd data-testid="page-readout">@(page)</dd></div>
+            <div><dt>Zoom</dt><dd data-testid="zoom-readout">@zoom.Value</dd></div>
+            <div><dt>Rotation</dt><dd data-testid="rotation-readout">@((int)rotation)</dd></div>
+            <div><dt>Thumbnails</dt><dd data-testid="thumbs-readout">@(showThumbnails ? "open" : "closed")</dd></div>
+        </dl>
+
+        <section class="demo-log">
+            <h2>Events</h2>
+            <ol data-testid="event-log">
+                @foreach (var entry in log)
+                {
+                    <li>@entry</li>
+                }
+            </ol>
+        </section>
+    </div>
+</div>
+
+@code {
+    private PdfViewer viewer = default!;
+    private readonly List<string> log = [];
+    private string url = "files/sample.pdf";
+    private string height = "640px";
+    private int page = 1;
+    private PdfZoom zoom = PdfZoom.PageWidth;
+    private PdfRotation rotation;
+    private bool showThumbnails;
+    private PdfScrollMode scrollMode;
+    private PdfSpreadMode spreadMode;
+    private PdfTheme theme;
+    private PdfToolbarItems toolbar = PdfToolbarItems.All;
+
+    private static bool IsSingleFlag(PdfToolbarItems item) => item is not (PdfToolbarItems.None or PdfToolbarItems.All);
+
+    private void SetFlag(PdfToolbarItems item, bool on) => toolbar = on ? toolbar | item : toolbar & ~item;
+
+    private async Task FindPdfjs() => await viewer.FindAsync("pdfjs");
+
+    private async Task LoadBytesAsync()
+    {
+        var bytes = await File.ReadAllBytesAsync(Path.Combine(Env.WebRootPath, "files", "short.pdf"));
+        await viewer.LoadAsync(bytes);
+    }
+
+    private void Add(string message)
+    {
+        log.Insert(0, message);
+        if (log.Count > 50)
+        {
+            log.RemoveAt(log.Count - 1);
+        }
+    }
+
+    private void HandleLoaded(PdfDocumentInfo info) => Add($"Loaded: {info.PageCount} pages, title \"{info.Title}\", author \"{info.Author}\", {info.FileSizeBytes} bytes");
+
+    private void HandlePageChanged(PdfPageChangedEventArgs e) => Add($"PageChanged: {e.PreviousPage} to {e.Page} of {e.PageCount}");
+
+    private void HandleZoomChanged(PdfZoomChangedEventArgs e) => Add($"ZoomChanged: {e.Scale:P0} ({e.ZoomValue.Value})");
+
+    private void HandleFindResult(PdfFindResult e) => Add($"FindResult: \"{e.Query}\" {e.State} {e.Current}/{e.Total}");
+
+    private void HandleError(PdfError e) => Add($"Error: {e.Kind}: {e.Message}");
+}

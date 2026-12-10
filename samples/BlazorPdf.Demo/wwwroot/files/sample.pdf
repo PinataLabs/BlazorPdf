@@ -1,0 +1,521 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R 25 0 R 27 0 R 29 0 R] /Count 12 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Title (BlazorPdf sample) /Author (BlazorPdf demo) /Subject (Sample for BlazorPdf) /Creator (make-sample-pdfs.mjs) /Producer (BlazorPdf demo) /CreationDate (D:20260101000000Z) >>
+endobj
+6 0 obj
+<< /Length 1916 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 1: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 1.1) Tj ET
+BT /F1 11 Tf 48 680 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 664 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 648 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 632 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 1.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 564 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 548 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 532 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 1.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 464 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 448 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 432 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 1.4) Tj ET
+BT /F1 11 Tf 48 380 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 364 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 348 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 332 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 1 of 12) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 6 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+8 0 obj
+<< /Length 1909 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 2: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 2.1) Tj ET
+BT /F1 11 Tf 48 680 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 664 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 648 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 632 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 2.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 564 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 548 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 532 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 2.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 464 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 448 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 432 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 2.4) Tj ET
+BT /F1 11 Tf 48 380 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 364 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 348 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 332 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 2 of 12) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 8 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+10 0 obj
+<< /Length 1938 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 3: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 3.1) Tj ET
+BT /F1 11 Tf 48 680 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 664 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 648 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 632 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 3.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 564 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 548 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 532 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 3.3) Tj ET
+BT /F1 11 Tf 48 480 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 464 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 448 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 432 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 3.4) Tj ET
+BT /F1 11 Tf 48 380 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 364 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 348 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 332 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 3 of 12) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 10 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+12 0 obj
+<< /Length 1975 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 4: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 4.1) Tj ET
+BT /F1 11 Tf 48 680 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 664 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 648 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 632 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 4.2) Tj ET
+BT /F1 11 Tf 48 580 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 564 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 548 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 532 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 4.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 464 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 448 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 432 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 4.4) Tj ET
+BT /F1 11 Tf 48 380 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 364 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 348 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 332 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 4 of 12) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 12 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+14 0 obj
+<< /Length 2000 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 5: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 5.1) Tj ET
+BT /F1 11 Tf 48 680 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 664 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 648 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 632 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 5.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 564 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 548 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 532 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 5.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 464 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 448 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 432 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 5.4) Tj ET
+BT /F1 11 Tf 48 380 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 364 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 348 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 332 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 5 of 12) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 14 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+16 0 obj
+<< /Length 2007 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 6: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 6.1) Tj ET
+BT /F1 11 Tf 48 680 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 664 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 648 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 632 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 6.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 564 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 548 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 532 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 6.3) Tj ET
+BT /F1 11 Tf 48 480 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 464 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 448 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 432 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 6.4) Tj ET
+BT /F1 11 Tf 48 380 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 364 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 348 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 332 Td (Find highlights each match and moves between them with Enter.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 6 of 12) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 16 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+18 0 obj
+<< /Length 1973 >>
+stream
+0.14 0.34 0.84 rg
+0 505 842 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 537 Td (Chapter 7: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 455 Td (Section 7.1) Tj ET
+BT /F1 11 Tf 48 433 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 417 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 401 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 385 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F2 14 Tf 48 355 Td (Section 7.2) Tj ET
+BT /F1 11 Tf 48 333 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 317 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 301 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 285 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F2 14 Tf 48 255 Td (Section 7.3) Tj ET
+BT /F1 11 Tf 48 233 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 217 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 201 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 185 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F2 14 Tf 48 155 Td (Section 7.4) Tj ET
+BT /F1 11 Tf 48 133 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 117 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 101 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 85 Td (A viewer should feel quick, even with long documents.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 63 746 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 87 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 391 30 Td (Page 7 of 12) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Contents 18 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+20 0 obj
+<< /Length 1941 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 8: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 8.1) Tj ET
+BT /F1 11 Tf 48 680 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 664 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 648 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 632 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 8.2) Tj ET
+BT /F1 11 Tf 48 580 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 564 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 548 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 532 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 8.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 464 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 448 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 432 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 8.4) Tj ET
+BT /F1 11 Tf 48 380 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 364 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 348 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 332 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 8 of 12) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 20 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+22 0 obj
+<< /Length 1916 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 9: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 9.1) Tj ET
+BT /F1 11 Tf 48 680 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 664 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 648 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 632 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 9.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 564 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 548 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 532 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 9.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 464 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 448 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 432 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 9.4) Tj ET
+BT /F1 11 Tf 48 380 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 364 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 348 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 332 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 9 of 12) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 22 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+24 0 obj
+<< /Length 1915 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 10: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 10.1) Tj ET
+BT /F1 11 Tf 48 680 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+BT /F1 11 Tf 48 664 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 648 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 632 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 10.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 564 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 548 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 532 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 10.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 464 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 448 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 432 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 10.4) Tj ET
+BT /F1 11 Tf 48 380 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 364 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 348 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 332 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 10 of 12) Tj ET
+endstream
+endobj
+25 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 24 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+26 0 obj
+<< /Length 1944 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 11: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 11.1) Tj ET
+BT /F1 11 Tf 48 680 Td (Thumbnails render lazily while you scroll the sidebar.) Tj ET
+BT /F1 11 Tf 48 664 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 648 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 632 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 11.2) Tj ET
+BT /F1 11 Tf 48 580 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 564 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 548 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 532 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 11.3) Tj ET
+BT /F1 11 Tf 48 480 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 464 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 448 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 432 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 11.4) Tj ET
+BT /F1 11 Tf 48 380 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 364 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 348 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 332 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 11 of 12) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 26 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+28 0 obj
+<< /Length 1981 >>
+stream
+0.14 0.34 0.84 rg
+0 752 595 90 re f
+1 1 1 rg
+BT /F2 28 Tf 48 784 Td (Chapter 12: BlazorPdf sample) Tj ET
+0.1 0.12 0.18 rg
+BT /F2 14 Tf 48 702 Td (Section 12.1) Tj ET
+BT /F1 11 Tf 48 680 Td (Find highlights each match and moves between them with Enter.) Tj ET
+BT /F1 11 Tf 48 664 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 648 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 632 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F2 14 Tf 48 602 Td (Section 12.2) Tj ET
+BT /F1 11 Tf 48 580 Td (A viewer should feel quick, even with long documents.) Tj ET
+BT /F1 11 Tf 48 564 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 548 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 532 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F2 14 Tf 48 502 Td (Section 12.3) Tj ET
+BT /F1 11 Tf 48 480 Td (Resize the container and a fit-to-width zoom follows it.) Tj ET
+BT /F1 11 Tf 48 464 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 448 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 432 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F2 14 Tf 48 402 Td (Section 12.4) Tj ET
+BT /F1 11 Tf 48 380 Td (Dark chrome leaves the page itself white, as paper would be.) Tj ET
+BT /F1 11 Tf 48 364 Td (BlazorPdf renders this document with pdf.js inside a Blazor component.) Tj ET
+BT /F1 11 Tf 48 348 Td (The text layer lets you select, copy and search every word on the page.) Tj ET
+BT /F1 11 Tf 48 332 Td (Zoom, rotate, print and download work on the whole document.) Tj ET
+0.8 0.82 0.88 RG 1 w
+48 310 499 60 re S
+0.1 0.12 0.18 rg
+BT /F1 12 Tf 60 334 Td (Keyword for the find test: pdfjs) Tj ET
+0.4 0.44 0.52 rg
+BT /F1 10 Tf 267.5 30 Td (Page 12 of 12) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 28 0 R /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> >>
+endobj
+xref
+0 30
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000192 00000 n 
+0000000262 00000 n 
+0000000337 00000 n 
+0000000534 00000 n 
+0000002502 00000 n 
+0000002638 00000 n 
+0000004599 00000 n 
+0000004735 00000 n 
+0000006726 00000 n 
+0000006864 00000 n 
+0000008892 00000 n 
+0000009030 00000 n 
+0000011083 00000 n 
+0000011221 00000 n 
+0000013281 00000 n 
+0000013419 00000 n 
+0000015445 00000 n 
+0000015583 00000 n 
+0000017577 00000 n 
+0000017715 00000 n 
+0000019684 00000 n 
+0000019822 00000 n 
+0000021790 00000 n 
+0000021928 00000 n 
+0000023925 00000 n 
+0000024063 00000 n 
+0000026097 00000 n 
+trailer
+<< /Size 30 /Root 1 0 R /Info 5 0 R >>
+startxref
+26235
+%%EOF

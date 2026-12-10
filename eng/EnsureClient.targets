@@ -1,0 +1,6 @@
+<Project>
+  <!-- A project reference builds only one target framework of BlazorPdf, which skips its outer build and with it the client build. -->
+  <Target Name="EnsureBlazorPdfClient" BeforeTargets="ResolveProjectReferences" Condition="'$(SkipClientBuild)' != 'true'">
+    <MSBuild Projects="$(MSBuildThisFileDirectory)../src/BlazorPdf/BlazorPdf.csproj" Targets="BuildClient" RemoveProperties="TargetFramework" />
+  </Target>
+</Project>
