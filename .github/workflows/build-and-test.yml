@@ -1,13 +1,16 @@
 name: Build and Test
 
+# assets/ holds only images the README shows, so a docs-only change does not rebuild.
 on:
   push:
     branches: [main]
     paths-ignore:
       - '**/*.md'
+      - 'assets/**'
   pull_request:
     paths-ignore:
       - '**/*.md'
+      - 'assets/**'
 
 permissions:
   contents: read
