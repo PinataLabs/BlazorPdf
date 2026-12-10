@@ -1,6 +1,6 @@
 // Publishes samples/BlazorPdf.WasmDemo and copies it to static/demo, so the docs site can host the live demo.
 import {spawnSync} from 'node:child_process';
-import {cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
+import {cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -23,6 +23,11 @@ try {
   rmSync(target, {recursive: true, force: true});
   // The static host serves the plain files, so the precompressed copies only add weight.
   cpSync(wwwroot, target, {recursive: true, filter: (source) => !/\.(br|gz)$/.test(source)});
+
+  // The publish succeeds without the library's wwwroot when the client was built after MSBuild evaluated the library.
+  if (!existsSync(join(target, '_content', 'PinataLabs.BlazorPdf', 'blazorpdf.js'))) {
+    throw new Error('The published demo is missing _content/PinataLabs.BlazorPdf/blazorpdf.js');
+  }
 
   const index = join(target, 'index.html');
   const html = readFileSync(index, 'utf8');

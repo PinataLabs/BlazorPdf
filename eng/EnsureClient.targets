@@ -1,6 +1,6 @@
 <Project>
-  <!-- A project reference builds only one target framework of BlazorPdf, which skips its outer build and with it the client build. -->
-  <Target Name="EnsureBlazorPdfClient" BeforeTargets="ResolveProjectReferences" Condition="'$(SkipClientBuild)' != 'true'">
+  <!-- A project reference builds only one target framework of BlazorPdf, which skips its outer build and with it the client build. It runs before AssignProjectConfiguration because the reference protocol evaluates the library's inner builds while it reads their target frameworks, and MSBuild reuses that evaluation, so wwwroot must be complete before then. -->
+  <Target Name="EnsureBlazorPdfClient" BeforeTargets="AssignProjectConfiguration" Condition="'$(SkipClientBuild)' != 'true'">
     <MSBuild Projects="$(MSBuildThisFileDirectory)../src/BlazorPdf/BlazorPdf.csproj" Targets="BuildClient" RemoveProperties="TargetFramework" />
   </Target>
 </Project>
