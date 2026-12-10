@@ -172,6 +172,8 @@ dotnet run --project samples/BlazorPdf.Demo   # http://localhost:5199, every par
 cd docs-website && pnpm install && pnpm run build:demo && pnpm start   # the docs site, with the WebAssembly demo
 ```
 
+To write a CycloneDX software bill of materials for a packed package, run `dotnet tool restore` and then `bash eng/generate-sbom.sh <packages-dir>`. It lists the NuGet dependencies of both target frameworks and the npm packages bundled into `wwwroot`, such as pdf.js. Each stable GitHub Release attaches it as `PinataLabs.BlazorPdf.<version>.cdx.json`.
+
 The end-to-end tests start the demo, drive it in Chromium and write screenshots to `tests/e2e/screenshots`. `samples/BlazorPdf.Demo/tools/make-sample-pdfs.mjs` generates the demo PDFs.
 
 ## License

@@ -80,6 +80,13 @@ jobs:
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet pack src/BlazorPdf -c Release --no-build --output ./packages
 
+      # Proves on every PR that the release workflow's SBOM step still works.
+      - name: Generate CycloneDX SBOM
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Linux' }}
+        run: |
+          dotnet tool restore
+          bash eng/generate-sbom.sh ./packages
+
   # Drives the demo app in Chromium. Linux only: the browser behaviour under test does not vary by OS.
   e2e:
     name: Playwright e2e
