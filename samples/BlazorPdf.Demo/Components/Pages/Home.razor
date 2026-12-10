@@ -165,7 +165,7 @@
 
     private void HandlePageChanged(PdfPageChangedEventArgs e) => Add($"PageChanged: {e.PreviousPage} to {e.Page} of {e.PageCount}");
 
-    private void HandleZoomChanged(PdfZoomChangedEventArgs e) => Add($"ZoomChanged: {e.Scale:P0} ({e.ZoomValue.Value})");
+    private void HandleZoomChanged(PdfZoomChangedEventArgs e) => Add($"ZoomChanged: {Math.Round(e.Scale * 100)}% ({e.ZoomValue.Value})");
 
     private void HandleFindResult(PdfFindResult e) => Add($"FindResult: \"{e.Query}\" {e.State} {e.Current}/{e.Total}");
 

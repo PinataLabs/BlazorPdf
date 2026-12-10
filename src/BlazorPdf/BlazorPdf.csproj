@@ -13,13 +13,33 @@
 
   <PropertyGroup Label="Package">
     <PackageId>PinataLabs.BlazorPdf</PackageId>
-    <Version>0.1.0</Version>
+    <VersionPrefix>0.1.0</VersionPrefix>
     <Authors>Jason Finch</Authors>
     <Description>A Blazor PDF viewer component that wraps Mozilla pdf.js. It has a toolbar, thumbnails, find, zoom, rotate, print and download.</Description>
     <PackageTags>blazor;pdf;pdfjs;viewer;razor-components</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/PinataLabs/BlazorPdf</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>$(RepositoryUrl)</PackageProjectUrl>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
   </PropertyGroup>
+
+  <!-- GitHub Actions sets CI=true. Local builds stay at VersionPrefix and skip the tag lookup. -->
+  <PropertyGroup Condition="'$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <!-- Until the first v0.1.0 tag, builds are 0.1.0-alpha.0.N. -->
+    <MinVerMinimumMajorMinor>0.1</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(CI)' == 'true'">
+    <PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
+    <PackageReference Include="MinVer" Version="8.0.0" PrivateAssets="All" />
+  </ItemGroup>
 
   <ItemGroup>
     <SupportedPlatform Include="browser" />
