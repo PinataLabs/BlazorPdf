@@ -1,0 +1,189 @@
+@namespace BlazorPdf
+
+<div @ref="_root"
+     class="pdfv"
+     style="width:@Width;height:@Height"
+     data-theme="@Theme.ToString().ToLowerInvariant()"
+     data-pdfv-shortcuts="@ShortcutList"
+     data-pdfv-state="@StateName">
+    @if (Toolbar != PdfToolbarItems.None)
+    {
+        <div class="pdfv-toolbar" role="toolbar" aria-label="@Labels.Toolbar">
+            @if (Has(PdfToolbarItems.Thumbnails))
+            {
+                <div class="pdfv-group">
+                    <button type="button" class="pdfv-btn" title="@Labels.ToggleThumbnails" aria-label="@Labels.ToggleThumbnails"
+                            aria-pressed="@(_state.ThumbnailsOpen ? "true" : "false")" disabled="@(!_state.IsLoaded)"
+                            @onclick="ToggleThumbnailsAsync">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Sidebar</svg>
+                    </button>
+                </div>
+            }
+            @if (HasAny(PdfToolbarItems.FirstLast | PdfToolbarItems.Navigation | PdfToolbarItems.PageNumber))
+            {
+                <div class="pdfv-group">
+                    @if (Has(PdfToolbarItems.FirstLast))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.FirstPage" aria-label="@Labels.FirstPage"
+                                disabled="@(!_state.IsLoaded || _state.Page <= 1)" @onclick="FirstPageAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.ChevronsUp</svg>
+                        </button>
+                    }
+                    @if (Has(PdfToolbarItems.Navigation))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.PreviousPage" aria-label="@Labels.PreviousPage"
+                                disabled="@(!_state.IsLoaded || _state.Page <= 1)" @onclick="PreviousPageAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.ChevronUp</svg>
+                        </button>
+                    }
+                    @if (Has(PdfToolbarItems.PageNumber))
+                    {
+                        <input type="number" class="pdfv-page-input" aria-label="@Labels.PageNumber" min="1" max="@_state.PageCount"
+                               value="@_state.Page" disabled="@(!_state.IsLoaded)" @onchange="OnPageInputChanged" />
+                        <span class="pdfv-page-total">/ <span class="pdfv-page-count">@_state.PageCount</span></span>
+                    }
+                    @if (Has(PdfToolbarItems.Navigation))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.NextPage" aria-label="@Labels.NextPage"
+                                disabled="@(!_state.IsLoaded || _state.Page >= _state.PageCount)" @onclick="NextPageAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.ChevronDown</svg>
+                        </button>
+                    }
+                    @if (Has(PdfToolbarItems.FirstLast))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.LastPage" aria-label="@Labels.LastPage"
+                                disabled="@(!_state.IsLoaded || _state.Page >= _state.PageCount)" @onclick="LastPageAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.ChevronsDown</svg>
+                        </button>
+                    }
+                </div>
+            }
+            @if (HasAny(PdfToolbarItems.Zoom | PdfToolbarItems.ZoomSelect))
+            {
+                <div class="pdfv-group">
+                    @if (Has(PdfToolbarItems.Zoom))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.ZoomOut" aria-label="@Labels.ZoomOut"
+                                disabled="@(!_state.IsLoaded || _state.Scale <= PdfZoom.MinScale)" @onclick="ZoomOutAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Minus</svg>
+                        </button>
+                        <span class="pdfv-zoom-percent" aria-live="polite">@ZoomPercent%</span>
+                        <button type="button" class="pdfv-btn" title="@Labels.ZoomIn" aria-label="@Labels.ZoomIn"
+                                disabled="@(!_state.IsLoaded || _state.Scale >= PdfZoom.MaxScale)" @onclick="ZoomInAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Plus</svg>
+                        </button>
+                    }
+                    @if (Has(PdfToolbarItems.ZoomSelect))
+                    {
+                        <select class="pdfv-zoom-select" aria-label="@Labels.ZoomSelect" disabled="@(!_state.IsLoaded)" @onchange="OnZoomSelectChanged">
+                            @foreach (var option in ZoomOptions())
+                            {
+                                <option value="@option.Value" selected="@(option.Value == _state.Zoom.Value)">@option.Text</option>
+                            }
+                        </select>
+                    }
+                </div>
+            }
+            @if (Has(PdfToolbarItems.Rotate))
+            {
+                <div class="pdfv-group">
+                    <button type="button" class="pdfv-btn" title="@Labels.RotateCounterClockwise" aria-label="@Labels.RotateCounterClockwise"
+                            disabled="@(!_state.IsLoaded)" @onclick="RotateCounterClockwiseAsync">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.RotateCcw</svg>
+                    </button>
+                    <button type="button" class="pdfv-btn" title="@Labels.RotateClockwise" aria-label="@Labels.RotateClockwise"
+                            disabled="@(!_state.IsLoaded)" @onclick="RotateClockwiseAsync">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.RotateCw</svg>
+                    </button>
+                </div>
+            }
+            @if (HasAny(PdfToolbarItems.Find | PdfToolbarItems.Print | PdfToolbarItems.Download | PdfToolbarItems.Fullscreen))
+            {
+                <div class="pdfv-group pdfv-group--end">
+                    @if (Has(PdfToolbarItems.Find))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.Find" aria-label="@Labels.Find"
+                                aria-pressed="@(_state.FindOpen ? "true" : "false")" disabled="@(!_state.IsLoaded)" @onclick="ToggleFind">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Search</svg>
+                        </button>
+                    }
+                    @if (Has(PdfToolbarItems.Print))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.Print" aria-label="@Labels.Print"
+                                disabled="@(!_state.IsLoaded)" @onclick="PrintAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Printer</svg>
+                        </button>
+                    }
+                    @if (Has(PdfToolbarItems.Download))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.Download" aria-label="@Labels.Download"
+                                disabled="@(!_state.IsLoaded)" @onclick="DownloadAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Download</svg>
+                        </button>
+                    }
+                    @if (Has(PdfToolbarItems.Fullscreen))
+                    {
+                        <button type="button" class="pdfv-btn" title="@Labels.Fullscreen" aria-label="@Labels.Fullscreen"
+                                @onclick="ToggleFullscreenAsync">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Maximize</svg>
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+    }
+    @if (_state.FindOpen && Has(PdfToolbarItems.Find))
+    {
+        <div class="pdfv-findbar" role="search">
+            <input @ref="_findInput" type="text" class="pdfv-find-input" placeholder="@Labels.FindPlaceholder" aria-label="@Labels.Find"
+                   value="@_state.FindQuery" @oninput="OnFindInput" @onkeydown="OnFindKeyDown" />
+            <button type="button" class="pdfv-btn" title="@Labels.FindPrevious" aria-label="@Labels.FindPrevious" @onclick="FindPreviousAsync">
+                <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.ChevronUp</svg>
+            </button>
+            <button type="button" class="pdfv-btn" title="@Labels.FindNext" aria-label="@Labels.FindNext" @onclick="FindNextAsync">
+                <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.ChevronDown</svg>
+            </button>
+            <label class="pdfv-chip"><input type="checkbox" checked="@_state.FindOptions.HighlightAll" @onchange="e => SetFindOption(o => o with { HighlightAll = (bool)e.Value! })" />@Labels.FindHighlightAll</label>
+            <label class="pdfv-chip"><input type="checkbox" checked="@_state.FindOptions.CaseSensitive" @onchange="e => SetFindOption(o => o with { CaseSensitive = (bool)e.Value! })" />@Labels.FindMatchCase</label>
+            <label class="pdfv-chip"><input type="checkbox" checked="@_state.FindOptions.WholeWord" @onchange="e => SetFindOption(o => o with { WholeWord = (bool)e.Value! })" />@Labels.FindWholeWord</label>
+            <label class="pdfv-chip"><input type="checkbox" checked="@_state.FindOptions.MatchDiacritics" @onchange="e => SetFindOption(o => o with { MatchDiacritics = (bool)e.Value! })" />@Labels.FindMatchDiacritics</label>
+            <span class="pdfv-find-status" aria-live="polite" data-state="@(_state.FindResult?.State.ToString())">@FindStatusText</span>
+            <button type="button" class="pdfv-btn pdfv-find-close" title="@Labels.FindClose" aria-label="@Labels.FindClose" @onclick="CloseFind">
+                <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Close</svg>
+            </button>
+        </div>
+    }
+    <div class="pdfv-body">
+        <aside class="pdfv-sidebar @(_state.ThumbnailsOpen ? "pdfv-sidebar--open" : null)" data-pdfv="sidebar" aria-label="@Labels.Thumbnails"></aside>
+        <div class="pdfv-stage">
+            <div class="pdfv-scroll" data-pdfv="scroll" tabindex="0">
+                <div class="pdfViewer" data-pdfv="viewer"></div>
+            </div>
+            @switch (_state.Load)
+            {
+                case PdfLoadState.Loading loading:
+                    <div class="pdfv-overlay" role="status">
+                        <div class="pdfv-spinner" aria-hidden="true"></div>
+                        <div>@Labels.Loading</div>
+                        @if (loading.Progress is { } progress)
+                        {
+                            <div class="pdfv-progress" aria-hidden="true"><div style="width:@((int)(progress * 100))%"></div></div>
+                        }
+                    </div>
+                    break;
+                case PdfLoadState.Failed failed:
+                    <div class="pdfv-overlay pdfv-overlay--error" role="alert">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.Alert</svg>
+                        <div>@ErrorText(failed.Error)</div>
+                    </div>
+                    break;
+                case PdfLoadState.Empty:
+                    <div class="pdfv-overlay" role="status">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">@PdfIcons.File</svg>
+                        <div>@Labels.NoDocument</div>
+                    </div>
+                    break;
+            }
+        </div>
+    </div>
+</div>

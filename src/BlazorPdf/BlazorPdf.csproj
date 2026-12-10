@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <RootNamespace>BlazorPdf</RootNamespace>
+    <AssemblyName>BlazorPdf</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Package">
+    <PackageId>BlazorPdf.PdfJs</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Jason Finch</Authors>
+    <Description>A Blazor PDF viewer component that wraps Mozilla pdf.js. It has a toolbar, thumbnails, find, zoom, rotate, print and download.</Description>
+    <PackageTags>blazor;pdf;pdfjs;viewer;razor-components</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ClientInput Include="Client/src/**/*.ts;Client/package.json;Client/pnpm-lock.yaml;Client/tsconfig.json;Client/build.mjs" />
+  </ItemGroup>
+
+  <!-- Runs once in the outer cross-targeting build, before the per-framework builds are evaluated. The Razor SDK globs wwwroot at evaluation time, so the files must exist by then. -->
+  <Target Name="BuildClient"
+          BeforeTargets="DispatchToInnerBuilds"
+          Condition="'$(SkipClientBuild)' != 'true' And '$(TargetFramework)' == ''"
+          Inputs="@(ClientInput)"
+          Outputs="$(MSBuildProjectDirectory)/wwwroot/blazorpdf.js">
+    <Exec Command="pnpm install --frozen-lockfile" WorkingDirectory="$(MSBuildProjectDirectory)/Client" />
+    <Exec Command="pnpm run build" WorkingDirectory="$(MSBuildProjectDirectory)/Client" />
+  </Target>
+
+  <Target Name="CheckClientBuilt"
+          BeforeTargets="BeforeBuild"
+          Condition="'$(TargetFramework)' != '' And !Exists('$(MSBuildProjectDirectory)/wwwroot/blazorpdf.js')">
+    <Error Text="wwwroot/blazorpdf.js is missing. Build without -f so the client builds first, or run 'pnpm install' and 'pnpm run build' in src/BlazorPdf/Client." />
+  </Target>
+
+</Project>

@@ -55,3 +55,10 @@ CodeCoverage/
 *.VisualState.xml
 TestResult.xml
 nunit-*.xml
+
+# Client build output and tooling
+node_modules/
+src/BlazorPdf/wwwroot/
+tests/e2e/screenshots/
+tests/e2e/test-results/
+tests/e2e/playwright-report/
