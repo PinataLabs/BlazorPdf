@@ -4,6 +4,8 @@ A PDF viewer component for Blazor. It wraps [Mozilla pdf.js](https://mozilla.git
 
 The viewer has a scrollable page area, a toolbar (thumbnails, previous and next page, page number, zoom, rotate, find, print, download, fullscreen), a text layer for selecting and searching text, links, form fields and a light and dark theme. It targets .NET 10 and .NET 11.
 
+Documentation and a live demo: <https://pinatalabs.github.io/BlazorPdf/>.
+
 ## Install
 
 ```
@@ -163,6 +165,7 @@ dotnet test tests/BlazorPdf.Tests             # bUnit tests, both frameworks
 cd tests/e2e && pnpm install && npx playwright install chromium && pnpm test
 dotnet pack src/BlazorPdf -c Release          # writes the .nupkg to src/BlazorPdf/bin/Release
 dotnet run --project samples/BlazorPdf.Demo   # http://localhost:5199, every parameter and event
+cd docs-website && pnpm install && pnpm run build:demo && pnpm start   # the docs site, with the WebAssembly demo
 ```
 
 The end-to-end tests start the demo, drive it in Chromium and write screenshots to `tests/e2e/screenshots`. `samples/BlazorPdf.Demo/tools/make-sample-pdfs.mjs` generates the demo PDFs.

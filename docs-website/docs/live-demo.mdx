@@ -1,0 +1,19 @@
+---
+id: live-demo
+title: Live demo
+---
+
+import DemoFrame from '@site/src/components/DemoFrame';
+
+This is the component running as Blazor WebAssembly, in your browser. Nothing is sent to a server. Pick a document, toggle toolbar flags, change the theme and watch the event log.
+
+<DemoFrame />
+
+## What to try
+
+- Press the next page button and watch `OnPageChanged` in the log.
+- Open find, type `pdfjs` and watch `OnFindResult`.
+- Clear the `Find` flag to see the toolbar lose that button.
+- Switch the theme. The pages of the PDF stay white.
+
+The source is in [`samples/BlazorPdf.WasmDemo`](https://github.com/PinataLabs/BlazorPdf/tree/main/samples/BlazorPdf.WasmDemo). The server demo, with every parameter and event, is in `samples/BlazorPdf.Demo`.
