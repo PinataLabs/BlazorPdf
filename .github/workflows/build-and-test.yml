@@ -54,7 +54,7 @@ jobs:
 
       # The library build runs pnpm to bundle the pdf.js client.
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10
 
@@ -96,7 +96,7 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 10
 
